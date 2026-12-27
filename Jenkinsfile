@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -6,6 +5,15 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'building the application...'
+
+                withCredentials([usernamePassword(
+                    credentialsId: 'Dockerhub-Credentials',
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_PASS'
+                )]) {
+                    echo "Docker Hub username: ${DOCKER_USER}"
+                    echo "Docker Hub password: ${DOCKER_PASS}"
+                }
             }
         }
 
@@ -19,6 +27,18 @@ pipeline {
             steps {
                 echo 'deploying the application...'
             }
+        }
+    }
+
+    post {
+        always {
+            echo 'Pipeline finished'
+        }
+        success {
+            echo 'Pipeline succeeded'
+        }
+        failure {
+            echo 'Pipeline failed'
         }
     }
 }
