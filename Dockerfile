@@ -1,8 +1,36 @@
-FROM openjdk:27-rc-slim
 
-EXPOSE 8080
+pipeline {
+    agent any
 
-COPY ./target/java-maven-app-*.jar /usr/app/
-WORKDIR /usr/app
+    stages {
+        stage('Build') {
+            steps {
+                echo 'building the application...'
+            }
+        }
 
-CMD ["java", "-jar", "java-maven-app-*.jar"]
+        stage('Test') {
+            steps {
+                echo 'testing the application...'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'deploying the application...'
+            }
+        }
+    }
+
+    post {
+        always {
+            echo 'Pipeline finished'
+        }
+        success {
+            echo 'Pipeline succeeded'
+        }
+        failure {
+            echo 'Pipeline failed'
+        }
+    }
+}
