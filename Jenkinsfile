@@ -1,4 +1,6 @@
 
+def gv
+
 pipeline {
     agent any
 
@@ -22,15 +24,20 @@ pipeline {
         )
     }
 
-    tools {
-        maven 'maven-3'
-    }
-
     stages {
+        stage('Init') {
+            steps {
+                script {
+                    gv = load 'script.groovy'
+                }
+            }
+        }
+
         stage('Build') {
             steps {
-                echo 'Building the application...'
-                sh 'mvn package'
+                script {
+                    gv.buildApp()
+                }
             }
         }
 
@@ -41,29 +48,18 @@ pipeline {
                 }
             }
             steps {
-                echo 'Testing the application...'
+                script {
+                    gv.testApp()
+                }
             }
         }
 
         stage('Deploy') {
             steps {
-                echo "Deploying version ${params.VERSION}"
-                echo "Target: ${params.ENVIRONMENT}"
+                script {
+                    gv.deployApp()
+                }
             }
-        }
-    }
-
-    post {
-        always {
-            echo 'Pipeline finished'
-        }
-
-        success {
-            echo 'Pipeline succeeded'
-        }
-
-        failure {
-            echo 'Pipeline failed'
         }
     }
 }
