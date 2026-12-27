@@ -1,27 +1,28 @@
+
 pipeline {
     agent any
 
     tools {
-        maven 'Maven'
+        maven 'maven-3'
     }
 
     stages {
         stage('Build') {
             steps {
-                echo "Building the application..."
+                echo 'Building the application...'
                 sh 'mvn package'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'testing the application...'
+                echo 'Testing the application...'
             }
         }
 
         stage('Deploy') {
             steps {
-                echo 'deploying the application...'
+                echo 'Deploying the application...'
             }
         }
     }
