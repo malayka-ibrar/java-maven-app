@@ -9,14 +9,11 @@ pipeline {
             }
         }
 
-       
-       stage('Test') {
-           steps {
+        stage('Test') {
+            steps {
                 echo 'testing the application...'
-                 error("Forcing failure in test stage")
             }
-       }
-
+        }
 
         stage('Deploy') {
             steps {
@@ -29,9 +26,11 @@ pipeline {
         always {
             echo 'Pipeline finished'
         }
+
         success {
             echo 'Pipeline succeeded'
         }
+
         failure {
             echo 'Pipeline failed'
         }
